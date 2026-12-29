@@ -107,12 +107,12 @@ export const ensayos: Ensayo[] = [
       {
         "tipo": "enlace",
         "texto": "Archivo de introducción a Lean",
-        "url": "https://github.com/ljofreflor/blog/blob/tutorial/hola-mundo-lean/examples/HolaMundo.lean"
+        "url": "https://github.com/ljofreflor/blog/blob/main/examples/HolaMundo.lean"
       },
       {
         "tipo": "enlace",
         "texto": "Lema inicial del Lasso adaptativo (Mathlib)",
-        "url": "https://github.com/ljofreflor/blog/blob/tutorial/hola-mundo-lean/examples/AdaptiveLassoPrimer.lean"
+        "url": "https://github.com/ljofreflor/blog/blob/main/examples/AdaptiveLassoPrimer.lean"
       },
       {
         "tipo": "enlace",
