@@ -74,11 +74,11 @@ export const ensayos: Ensayo[] = [
       },
       {
         "tipo": "parrafo",
-        "texto": "En el Lasso adaptativo, la penalización tiene términos wⱼ × |βⱼ|, con pesos no negativos. Antes de formalizar los resultados asintóticos, podemos verificar una propiedad algebraica elemental que aparece al trabajar con esa penalización. Para este ejemplo necesitamos Mathlib, que introduce los reales ℝ y varios lemas útiles."
+        "texto": "En el Lasso adaptativo, la penalización tiene términos wⱼ × |βⱼ|, con pesos no negativos. Antes de formalizar los resultados asintóticos, podemos verificar una propiedad algebraica elemental que aparece al trabajar con esa penalización. Para este ejemplo necesitamos un proyecto Lean con Mathlib, que introduce los reales ℝ y varios lemas útiles. Usaremos Lean 4.37.1 y Mathlib v4.37.1."
       },
       {
         "tipo": "codigo",
-        "texto": "import Mathlib\n\ntheorem penalizacion_no_negativa (w β : ℝ) (hw : 0 ≤ w) :\n    0 ≤ w * |β| := by\n  exact mul_nonneg hw (abs_nonneg β)"
+        "texto": "import Mathlib.Basic.Real.Basic\n\ntheorem penalizacion_no_negativa (w β : ℝ) (hw : 0 ≤ w) :\n    0 ≤ w * |β| := by\n  exact mul_nonneg hw (abs_nonneg β)"
       },
       {
         "tipo": "parrafo",
@@ -94,7 +94,7 @@ export const ensayos: Ensayo[] = [
       },
       {
         "tipo": "parrafo",
-        "texto": "sorry permite dejar una prueba pendiente; que Lean acepte un archivo con sorry no significa que el resultado esté demostrado. #print axioms ayuda a auditar los supuestos transitivos del teorema: no debe aparecer sorryAx ni un axioma adicional que se limite a postular lo que queríamos probar. Hay que leer igualmente el enunciado: un teorema correcto con hipótesis equivocadas no verifica el argumento del paper."
+        "texto": "sorry permite dejar una prueba pendiente; que Lean acepte un archivo con sorry no significa que el resultado esté demostrado. #print axioms ayuda a auditar los supuestos transitivos del teorema: no debe aparecer sorryAx ni un axioma adicional que se limite a postular lo que queríamos probar. En los ejemplos comprobados con Lean 4.37.1, los dos teoremas sobre Nat no dependen de axiomas y el lema real depende únicamente de propext, Classical.choice y Quot.sound. Hay que leer igualmente el enunciado: un teorema correcto con hipótesis equivocadas no verifica el argumento del paper."
       },
       {
         "tipo": "parrafo",
