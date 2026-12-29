@@ -62,7 +62,26 @@ export default async function EnsayoPage({ params }: EnsayoPageProps) {
         {ensayo.resumen}
       </p>
       <div className="mt-10 max-w-prose space-y-6 font-serif text-xl leading-9">
-        {ensayo.parrafos.map((parrafo, indice) => (
+        {ensayo.bloques ? ensayo.bloques.map((bloque, indice) => {
+          switch (bloque.tipo) {
+            case "titulo":
+              return <h2 key={indice} className="pt-6 text-2xl font-semibold leading-tight">{bloque.texto}</h2>
+            case "codigo":
+              return (
+                <pre key={indice} className="overflow-x-auto rounded-lg border bg-muted/40 p-4 font-mono text-sm leading-6">
+                  <code>{bloque.texto}</code>
+                </pre>
+              )
+            case "enlace":
+              return (
+                <p key={indice} className="text-base leading-7">
+                  <a href={bloque.url} className="underline underline-offset-4">{bloque.texto}</a>
+                </p>
+              )
+            case "parrafo":
+              return <p key={indice}>{bloque.texto}</p>
+          }
+        }) : ensayo.parrafos.map((parrafo, indice) => (
           <p key={indice}>{parrafo}</p>
         ))}
       </div>
